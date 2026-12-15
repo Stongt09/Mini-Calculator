@@ -1,3 +1,4 @@
+// Recursive Descent Parsing
 #pragma once
 #include "operation_struct.hpp"
 #include <vector>
@@ -9,9 +10,9 @@ private:
     uint32_t position = 0;
 
 private:
-    double parseExpr()
+    double parseExpr() // Process +/-
     {
-        double left = parseTerm(); // Left Value
+        double left = parseTerm();
         while (!isAtEnd() && peek().type == TokenType::Operation && (peek().text == "+" || peek().text == "-"))
         {
             std::string op_ = advance().text;
@@ -27,7 +28,7 @@ private:
         }
         return left;
     }
-    double parseTerm()
+    double parseTerm() // Process * /
     {
         double left_ = parseUnary();
         while (!isAtEnd() && peek().type == TokenType::Operation && (peek().text == "*" || peek().text == "/"))
@@ -49,7 +50,7 @@ private:
         }
         return left_;
     }
-    double parseUnary()
+    double parseUnary() // Process +,/
     {
         if (!isAtEnd() && peek().type == TokenType::Operation && (peek().text == "+" || peek().text == "-"))
         {
@@ -64,7 +65,7 @@ private:
         }
         return parsePrimary();
     }
-    double parsePrimary()
+    double parsePrimary() // Process Parens and numbers
     {
         if (isAtEnd())
             throw std::runtime_error("Unexpected end of expression");
@@ -75,13 +76,13 @@ private:
         }
         else if (tok_.type == TokenType::LParen)
         {
-            advance();
+            advance(); // Consume "("
             double val = parseExpr();
             if (isAtEnd() || peek().type != TokenType::RParen)
             {
                 throw std::runtime_error("Invalid expressions.");
             }
-            advance();
+            advance(); // Consume ")"
             return val;
         }
         else

@@ -1,6 +1,6 @@
 # Mini Calculator
 
-A simple mini tool to calculate mathematical operation using strings.
+A simple mini tool to calculate mathematical operation by analyzing strings,which is based on Recursive Descent Parsing.
 
 This is a mini homework for CPP Programming Homework
 
