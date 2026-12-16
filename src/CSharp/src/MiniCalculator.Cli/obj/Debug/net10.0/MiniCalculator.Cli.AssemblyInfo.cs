@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniCalculator.Cli")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9fe1a0952ea49fb5faa067b4e561623708252ec")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+116e8b06b3de692c8cb583e71ce1c35f69e92e7a")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniCalculator.Cli")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniCalculator.Cli")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

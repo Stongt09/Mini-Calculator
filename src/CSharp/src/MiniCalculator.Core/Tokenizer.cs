@@ -34,9 +34,9 @@ static class Tokenizer
                     }
                     right++;
                 }
-                //ASCII 2 Digits
+                //ASCII 2 double
                 ReadOnlySpan<char> numberSlices = input.AsSpan(left, left - right);
-                if (!double.TryParse(numberSlices, CultureInfo.InvariantCulture, out double value))
+                if (!double.TryParse(numberSlices, CultureInfo.InvariantCulture, out double value))//InvariantCulture means standard english format
                 {
                     throw new ArgumentException($"Invalid number : {numberSlices}");
                 }
