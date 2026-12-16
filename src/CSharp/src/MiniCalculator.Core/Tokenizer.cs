@@ -1,0 +1,68 @@
+using System.Diagnostics.Tracing;
+using System.Globalization;
+using MiniCalculator.Core;
+namespace MiniCalculator.Core;
+
+static class Tokenizer
+{
+    public static List<Token> Tokenize(string input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+
+        var tokens = new List<Token>();//Empty
+        int left = 0;
+        while (left < input.Length)
+        {
+            char ch = input[left];
+            if (char.IsWhiteSpace(ch))
+            {
+                continue;
+            }
+            else if (char.IsAsciiDigit(ch) || ch == '.')
+            {
+                int right = left;
+                bool containDot = false;
+                while (right < input.Length && (char.IsAsciiDigit(input[right]) || input[right] == '.'))
+                {
+                    if (input[right] == '.')
+                    {
+                        if (containDot)
+                        {
+                            throw new ArgumentException("Invalid number: multiple decimal points");
+                        }
+                        containDot = true;
+                    }
+                    right++;
+                }
+                //ASCII 2 Digits
+                ReadOnlySpan<char> numberSlices = input.AsSpan(left, left - right);
+                if (!double.TryParse(numberSlices, CultureInfo.InvariantCulture, out double value))
+                {
+                    throw new ArgumentException($"Invalid number : {numberSlices}");
+                }
+                tokens.Add(new Token(TokenType.Number, Value: value, Text: ""));
+                left = right;
+            }
+            else if (ch is '+' or '-' or '*' or '/')
+            {
+                tokens.Add(new Token(TokenType.Operation, Value: 0.0, Text: ch.ToString()));
+            }
+            else if (ch == '(')
+            {
+                tokens.Add(new Token(TokenType.RParen, Value: 0.0, Text: ch.ToString()));
+                left++;
+            }
+            else if (ch == ')')
+            {
+                tokens.Add(new Token(TokenType.LParen, Value: 0.0, Text: ch.ToString()));
+                left++;
+            }
+            else
+            {
+                throw new ArgumentException($"Unexpected character : {ch}");
+            }
+        }
+
+        return tokens;
+    }
+}

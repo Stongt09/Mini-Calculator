@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MiniCalculator.Cli/MiniCalculator.Cli.csproj" />
+    <Project Path="src/MiniCalculator.Core/MiniCalculator.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MiniCalculator.Tests/MiniCalculator.Tests.csproj" />
+  </Folder>
+</Solution>
