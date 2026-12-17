@@ -16,7 +16,7 @@ private:
         while (!isAtEnd() && peek().type == TokenType::Operation && (peek().text == "+" || peek().text == "-"))
         {
             std::string op_ = advance().text;
-            double right_ = parseTerm();
+            double right_ = parseTerm(); // let the pointer jumpt to next +/-, when executing this function, the _pos pointer would jumpt ot next +/-
             if (op_ == "+")
             {
                 left += right_;

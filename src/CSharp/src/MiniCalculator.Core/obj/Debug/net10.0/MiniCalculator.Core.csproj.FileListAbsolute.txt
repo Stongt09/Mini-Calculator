@@ -1,0 +1,12 @@
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\bin\Debug\net10.0\MiniCalculator.Core.deps.json
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\bin\Debug\net10.0\MiniCalculator.Core.dll
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\bin\Debug\net10.0\MiniCalculator.Core.pdb
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.GeneratedMSBuildEditorConfig.editorconfig
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.AssemblyInfoInputs.cache
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.AssemblyInfo.cs
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.csproj.CoreCompileInputs.cache
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.sourcelink.json
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.dll
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\refint\MiniCalculator.Core.dll
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\MiniCalculator.Core.pdb
+A:\Personal Project\Mini Calculator\src\CSharp\src\MiniCalculator.Core\obj\Debug\net10.0\ref\MiniCalculator.Core.dll

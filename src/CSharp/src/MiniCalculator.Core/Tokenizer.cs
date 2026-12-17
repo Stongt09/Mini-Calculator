@@ -3,7 +3,7 @@ using System.Globalization;
 using MiniCalculator.Core;
 namespace MiniCalculator.Core;
 
-static class Tokenizer
+public static class Tokenizer
 {
     public static List<Token> Tokenize(string input)
     {
@@ -16,6 +16,7 @@ static class Tokenizer
             char ch = input[left];
             if (char.IsWhiteSpace(ch))
             {
+                left++;
                 continue;
             }
             else if (char.IsAsciiDigit(ch) || ch == '.')
@@ -35,7 +36,7 @@ static class Tokenizer
                     right++;
                 }
                 //ASCII 2 double
-                ReadOnlySpan<char> numberSlices = input.AsSpan(left, left - right);
+                ReadOnlySpan<char> numberSlices = input.AsSpan(left, right - left);
                 if (!double.TryParse(numberSlices, CultureInfo.InvariantCulture, out double value))//InvariantCulture means standard english format
                 {
                     throw new ArgumentException($"Invalid number : {numberSlices}");
@@ -46,15 +47,16 @@ static class Tokenizer
             else if (ch is '+' or '-' or '*' or '/')
             {
                 tokens.Add(new Token(TokenType.Operation, Value: 0.0, Text: ch.ToString()));
+                left++;
             }
             else if (ch == '(')
             {
-                tokens.Add(new Token(TokenType.RParen, Value: 0.0, Text: ch.ToString()));
+                tokens.Add(new Token(TokenType.LParen, Value: 0.0, Text: ch.ToString()));
                 left++;
             }
             else if (ch == ')')
             {
-                tokens.Add(new Token(TokenType.LParen, Value: 0.0, Text: ch.ToString()));
+                tokens.Add(new Token(TokenType.RParen, Value: 0.0, Text: ch.ToString()));
                 left++;
             }
             else
